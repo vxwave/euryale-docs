@@ -1,0 +1,10 @@
+# The documentation site by itself. It needs no database and no settings.
+name: euryale-docs
+
+services:
+  docs:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    ports: ["127.0.0.1:${DOCS_PORT:-8080}:8080"]
